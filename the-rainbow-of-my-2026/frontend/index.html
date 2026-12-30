@@ -1,0 +1,85 @@
+<div id="rainbow-story" lang="en">
+  <div class="progress" aria-hidden="true"><i></i></div>
+  <button class="music" $music type="button" aria-label="เปิดเพลง" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 17.5V5l11-2v12.5M9 9l11-2"/>
+      <ellipse cx="6" cy="18" rx="3" ry="2.45"/><ellipse cx="17" cy="16" rx="3" ry="2.45"/>
+    </svg>
+  </button>
+  <audio loop preload="none" src="app/static/audio/afterglow.mp3"></audio>
+  <main tabindex="0" aria-label="The Rainbow of My 2026">
+    <section class="cover midnight" id="opening" tabindex="-1">
+      <div class="sky" role="img" aria-label="A crescent moon and a faint rainbow over a starlit lake"></div>
+      <div class="arc" aria-hidden="true"></div>
+      <div class="intro">
+        <div class="dedication"><span>Made especially for you, Rung.</span></div>
+        <h1>The <em>Rainbow</em><br>of My 2026</h1>
+        <p class="tagline">A second beginning, a little wish, and hopefully more of you.</p>
+        <div class="ornament" aria-hidden="true">✧</div>
+        <p lang="th" class="opening-line">ก่อนที่ปีนี้จะจบลง <span>พี่มีเรื่องราวเล็ก ๆ ที่อยากให้เราได้อ่าน</span></p>
+        <button class="pill" lang="th" data-next>เริ่มต้นเรื่องราวของเรา <span class="heart">♡</span></button>
+      </div>
+      <button class="down" data-next aria-label="เลื่อนลงไปบทแรก"></button>
+    </section>
+
+    $chapters
+
+    <section class="warm mail" id="chapter-8" tabindex="-1">
+      <div class="eyebrow">Chapter 08</div>
+      <h2>$letter_title</h2>
+      <p class="phrase">$letter_subtitle</p>
+      <details>
+        <summary aria-label="เปิดจดหมายจากพี่อ๋อง">
+          <span class="envelope">
+            <span class="flap"></span>
+            <span class="seal">♥</span>
+            <span class="address">To: Rung<br>From: Ong</span>
+          </span>
+          <span class="last-line">One last letter before 2026 ends.</span>
+          <span class="pill" lang="th">เปิดจดหมายจากพี่อ๋อง</span>
+        </summary>
+        <article tabindex="-1" lang="th">
+          <h3 lang="en">$salutation</h3>
+          $body
+          <p class="phrase" lang="en">$greeting</p>
+          <p>$signature</p>
+        </article>
+      </details>
+      <button class="next" data-next aria-label="บทต่อไป"></button>
+    </section>
+
+    <section class="warm chapter invitation" id="wish" tabindex="-1">
+      <figure>
+        <div class="painting">
+          <img loading="lazy" src="app/static/illustrations/drinks.webp"
+               alt="Two iced drinks in warm sunlight by a café window">
+        </div>
+      </figure>
+      <div class="prose">
+        <div class="eyebrow">A Little Wish for 2027</div>
+        <h2>Your Matcha, My Coffee, Our Moment.</h2>
+        <div lang="th">$wish</div>
+        <p class="phrase">Hopefully, someday. ♡</p>
+        <button class="pill" lang="th" data-next>ไปสู่บทต่อไป</button>
+      </div>
+    </section>
+
+    <section class="cover midnight" id="celebration" tabindex="-1">
+      <div class="sky" aria-hidden="true"></div>
+      <div class="arc" aria-hidden="true"></div>
+      <div class="fireworks" aria-hidden="true"></div>
+      <div class="ending">
+        <div class="dedication"><time datetime="2027-01-01T00:00:00+07:00"></time></div>
+        <h2>Hello, <em>2027.</em></h2>
+        <p lang="th">ขอให้ปี 2027 เป็นปีที่ใจดีกับเรามาก ๆ <wbr>และหวังว่าเราจะยังได้เป็นส่วนหนึ่งในวันธรรมดาของกันและกันนะ</p>
+        <div class="toast" role="img" aria-label="A glass of matcha and a glass of coffee">
+          <i class="glass matcha"></i><i class="glass coffee"></i>
+        </div>
+        <p class="farewell">See you in 2027, Rung.</p>
+        <p class="credit">From Ong, with sincerity. ♡</p>
+        <button class="replay" lang="th">กลับไปอ่านอีกครั้ง</button>
+      </div>
+    </section>
+  </main>
+</div>
