@@ -49,18 +49,31 @@ function setupAudio(root, signal) {
   song.addEventListener("play", update, { signal });
   song.addEventListener("pause", update, { signal });
   song.addEventListener("error", () => { control.hidden = true; }, { signal });
+  async function start() {
+    if (!song.paused) return true;
+    try {
+      await song.play();
+      return true;
+    } catch {
+      // Mobile browsers may reject audible autoplay until the first gesture.
+      update();
+      return false;
+    }
+  }
+  function startFromGesture(event) {
+    if (event.target.closest(".music")) return;
+    void start();
+  }
+  root.addEventListener("pointerdown", startFromGesture, { signal, capture: true });
+  root.addEventListener("keydown", startFromGesture, { signal, capture: true });
   control.addEventListener("click", async () => {
     if (!song.paused) {
       song.pause();
       return;
     }
-    try {
-      await song.play();
-    } catch {
-      update();
-      if (song.error) control.hidden = true;
-    }
+    await start();
   }, { signal });
+  void start();
 }
 
 export default function render({ parentElement }) {

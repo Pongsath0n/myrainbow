@@ -15,7 +15,7 @@ Keep text files in UTF-8. Save a backup before editing the letter. Restart the a
 
 - Change the palette variables in `#rainbow-story` at the start of `frontend/styles.css`. The night sky uses landscape and portrait paintings. Chapter captions and image alternatives are in `app.py` and `frontend/index.html`.
 - Replace images under `static/illustrations/` with optimized WebP files. Preserve the filenames and transparency of the two glass cutouts. The opening uses 3:2 and 2:3 paintings. Other scenes are square. Keep the subject away from the upper corners of the arch.
-- Replace `static/audio/afterglow.mp3` with a permitted MP3 to change music. Adjust `song.volume` in `frontend/script.js` if needed. Removing the file hides the music control on the next render. Playback requires a tap and loops until paused.
+- Replace `static/audio/afterglow.mp3` with a permitted MP3 to change music. Adjust `song.volume` in `frontend/script.js` if needed. Removing the file hides the music control on the next render. Playback attempts to start automatically, then starts on the first interaction when a browser blocks audible autoplay, and loops until paused.
 
 ## Sources and rights
 

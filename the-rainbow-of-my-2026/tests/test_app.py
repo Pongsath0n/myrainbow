@@ -41,7 +41,8 @@ class StoryTests(unittest.TestCase):
     def test_local_media(self):
         markup = self.html + self.story.css_content
         self.assertNotRegex(markup, r"https?://")
-        self.assertNotIn("autoplay", self.html)
+        self.assertIn("autoplay", self.html)
+        self.assertIn("pointerdown", self.story.js_content)
         files = set(re.findall(r'app/(static/[^"]+)', markup))
         self.assertIn("static/audio/afterglow.mp3", files)
         for file in files:
